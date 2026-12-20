@@ -1,0 +1,11 @@
+{
+  "runtime": "v24.15.0",
+  "owner": "msedge 159.0.4402.55",
+  "member": "chrome 159.0.8154.112",
+  "exclusive": "passed",
+  "concurrentRounds": 2,
+  "retry": "passed",
+  "offline": "passed",
+  "restart": "passed",
+  "pageErrors": []
+}

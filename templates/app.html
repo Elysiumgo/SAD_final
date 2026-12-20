@@ -1,0 +1,75 @@
+{% extends 'base.html' %}{% block content %}
+<div id="app" data-space="{{ member.workspace_id }}" data-user="{{ user.pk }}" data-doc="{{ did|default:'' }}" data-owner="{{ member.owner|yesno:'1,0' }}">
+<aside class="rail">
+<a class="brand" href="/"><img src="/static/mark.svg" alt="">TeamFlow</a>
+<div class="workspace"><span class="square"><i data-lucide="layers"></i></span>{{ member.workspace.name }}</div>
+<nav>
+<button id="search"><i data-lucide="search"></i>搜索文档<kbd>Ctrl K</kbd></button>
+<a id="all" href="/w/{{ member.workspace_id }}/"><i data-lucide="files"></i>全部文档</a>
+<a id="starred" href="/w/{{ member.workspace_id }}/?star=1"><i data-lucide="star"></i>我的收藏</a>
+</nav>
+<div class="railhead">空间文档 <button class="icon new" title="新建文档" aria-label="新建文档"><i data-lucide="plus"></i></button></div>
+<div id="tree"></div>
+<div class="profile"><span class="avatar">{{ display|last }}</span><div><b>{{ display }}</b><small>{% if member.owner %}空间所有者{% else %}空间成员{% endif %}</small></div>
+<form action="/logout/" method="post">{% csrf_token %}<button class="icon" title="退出登录" aria-label="退出登录"><i data-lucide="log-out"></i></button></form></div>
+</aside>
+<div id="shade"></div>
+<div class="stage">
+<header><button class="icon" id="menu" aria-label="切换侧栏" title="切换侧栏"><i data-lucide="panel-left"></i></button>
+<a href="/w/{{ member.workspace_id }}/">{{ member.workspace.name }}</a><i data-lucide="chevron-right"></i><span class="truncate" id="crumb">全部文档</span>
+<div class="spacer"></div>
+{% if did %}
+<button class="icon" id="favorite" title="收藏" aria-label="收藏"><i data-lucide="star"></i></button>
+<button id="link"><i data-lucide="link"></i><span>复制链接</span></button>
+<button id="discussion"><i data-lucide="message-square"></i><span>评论</span><b id="count"></b></button>
+{% else %}<button class="new primary"><i data-lucide="plus"></i>新建文档</button>{% endif %}
+</header>
+<div id="problem" role="alert" hidden></div>
+{% if not did %}
+<main id="library">
+<section id="recent"><h2><i data-lucide="history"></i>最近更新</h2><div id="highlights"></div></section>
+<div class="rowx wrap"><h1 id="category">全部文档</h1><span class="number" id="total"></span><div class="spacer"></div>
+<div class="seg" id="filters"><button data-mode="" class="on">全部</button><button data-mode="SHARED">共同编辑</button><button data-mode="EXCLUSIVE">独占编辑</button></div></div>
+<div class="listhead docrow"><span>文档名称</span><span>协作模式</span><span>最近编辑</span><span>更新时间</span><span></span></div>
+<div id="rows"></div>
+</main>
+{% else %}
+<div class="bodygrid">
+<main id="document">
+<div class="dochead">
+<div class="rowx wrap"><div id="mode"></div><span class="sub small" id="revision"></span><div class="spacer"></div><span id="saveStatus" role="status"></span></div>
+<input id="title" class="title" aria-label="文档标题" readonly>
+<div class="rowx wrap"><div id="context" class="sub"></div><div class="spacer"></div><div id="actions" class="rowx wrap"></div></div>
+</div>
+<div id="tools" hidden>
+<div id="format" class="rowx"></div><div class="spacer"></div>
+<div class="seg" id="layouts"><button data-layout="write">写作</button><button data-layout="split" class="on">分栏</button><button data-layout="read">预览</button></div>
+</div>
+<div id="panes" class="read"><div id="edit" hidden></div><article id="preview" class="prose"></article></div>
+<footer><span id="stats"></span><div class="spacer"></div><span id="updated"></span></footer>
+</main>
+<aside class="comments"><div class="rowx"><h2>全文评论</h2><div class="spacer"></div><button class="icon" id="closeComments" title="收起评论" aria-label="收起评论"><i data-lucide="x"></i></button></div>
+<div id="threads"></div>
+<form id="addComment"><textarea aria-label="评论内容" placeholder="写下评论…" rows="3" required></textarea>
+<div class="rowx"><small>Ctrl + Enter 发送</small><div class="spacer"></div><button class="primary">发送</button></div></form></aside>
+</div>
+{% endif %}
+</div>
+<dialog id="create"><form id="newForm">
+<div class="rowx"><h2>新建文档</h2><div class="spacer"></div><button type="button" class="icon close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+<label>文档标题<input name="title" placeholder="给文档起个名字" required autofocus></label>
+<p class="fieldTitle">协作模式 <small>创建后不可切换</small></p>
+<div class="choices">
+<label><input type="radio" name="mode" value="SHARED" required><i data-lucide="users"></i><b>共同编辑</b><span>多人同时写作，自动保存</span></label>
+<label><input type="radio" name="mode" value="EXCLUSIVE"><i data-lucide="lock"></i><b>独占编辑</b><span>一人编辑，提交后发布</span></label>
+</div>
+<div class="rowx fieldTitle">初始正文 <small>选填</small><div class="spacer"></div><button id="newPreview" class="text" type="button">预览</button></div>
+<textarea name="body" aria-label="初始正文" placeholder="支持 Markdown 格式" rows="5"></textarea><article class="prose" hidden></article>
+<p class="warn" role="alert"></p><div class="rowx end"><button type="button" class="close">取消</button><button class="primary">创建文档</button></div>
+</form></dialog>
+<dialog id="finder"><div class="rowx"><i data-lucide="search"></i><input type="search" id="query" aria-label="搜索文档" placeholder="搜索文档标题" autofocus><button class="close icon" aria-label="关闭"><i data-lucide="x"></i></button></div><div id="matches"></div></dialog>
+<dialog id="modal"><form id="question"><h2></h2><p></p><div id="extra"></div><div class="rowx end"><button type="button" class="close">取消</button><button class="primary" id="yes">确认</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+</div>
+<script type="module" src="/static/dist/app.js"></script>
+{% endblock %}

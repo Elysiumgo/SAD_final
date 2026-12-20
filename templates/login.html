@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block content %}
+<div class="login"><main>
+<div class="brand"><img src="/static/mark.svg" alt="">TeamFlow</div>
+<h1>登录工作空间</h1><p class="sub">和团队一起写作、审阅与定稿。</p>
+<form method="post">{% csrf_token %}
+{% if form.errors %}<p class="warn" role="alert">账号或密码错误，请重试。</p>{% endif %}
+<label>账号<input name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus placeholder="输入团队账号"></label>
+<label>密码<input name="password" type="password" autocomplete="current-password" required placeholder="输入密码"></label>
+<button class="primary">登录</button></form>
+<p class="sub small">本地演示 · 选择账号快速填入</p>
+<div class="rowx"><button onclick="fill('owner')">林夏 · 所有者</button><button onclick="fill('member')">陈屿 · 成员</button></div>
+</main>
+<aside aria-hidden="true"><div class="art"><div class="orb"></div>
+<div class="paper rear"></div><div class="paper"><span>TeamFlow</span><b>一起写下好想法。</b>
+<i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cursor">林夏</div><div class="cursor second">陈屿</div></div></aside>
+</div><script>function fill(login){document.querySelector('[name=username]').value=login;document.querySelector('[name=password]').value='teamflow-demo';document.querySelector('button.primary').focus()}</script>{% endblock %}

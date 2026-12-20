@@ -1,0 +1,46 @@
+Creating test database for alias 'default' ('E:\reference\sad\TeamFlow_Docs\test-teamflow.sqlite3')...
+
+Destroying old test database for alias 'default' ('E:\reference\sad\TeamFlow_Docs\test-teamflow.sqlite3')...
+
+Found 10 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: staticfiles
+  Apply all migrations: auth, contenttypes, docs, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying docs.0001_initial... OK
+test_comments_deduplicate_while_checked_out (docs.tests.DocumentTests.test_comments_deduplicate_while_checked_out) ... ok
+test_create_read_and_boundaries (docs.tests.DocumentTests.test_create_read_and_boundaries) ... ok
+test_markdown_rendering_and_no_preview_write (docs.tests.DocumentTests.test_markdown_rendering_and_no_preview_write) ... ok
+test_membership_loss_and_archive (docs.tests.DocumentTests.test_membership_loss_and_archive) ... ok
+test_owner_reclaim_and_stale_tab (docs.tests.DocumentTests.test_owner_reclaim_and_stale_tab) ... ok
+test_permissions (docs.tests.DocumentTests.test_permissions) ... ok
+test_request_replay_and_publication (docs.tests.DocumentTests.test_request_replay_and_publication) ... ok
+test_rollback_if_receipt_write_fails (docs.tests.DocumentTests.test_rollback_if_receipt_write_fails) ... ok
+test_two_clients_merge_and_replay (docs.tests.DocumentTests.test_two_clients_merge_and_replay) ... ok
+test_twenty_races (docs.tests.ConcurrentTests.test_twenty_races) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.362s
+
+OK
+Destroying test database for alias 'default' ('E:\reference\sad\TeamFlow_Docs\test-teamflow.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

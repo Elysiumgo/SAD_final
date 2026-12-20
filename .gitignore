@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.sqlite3*
+*.log
+node_modules/
+.local-key
+static/dist/
+test-results/

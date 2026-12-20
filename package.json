@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "bootstrap": "^5.3.9",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0",
+    "playwright": "^1.66.1",
+    "y-codemirror.next": "^0.3.6",
+    "yjs": "^13.6.33"
+  },
+  "name": "teamflow-docs",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/browser.mjs"
+  }
+}
