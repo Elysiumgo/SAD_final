@@ -1,0 +1,10 @@
+anyio==4.16.0
+asgiref==3.14.0
+Django==5.2.20
+idna==3.22
+markdown-it-py==4.4.0
+mdurl==0.1.2
+pycrdt==0.14.13
+sqlparse==0.6.1
+typing_extensions==4.16.0
+tzdata==2026.6
