@@ -1,0 +1,217 @@
+﻿<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeamFlow · 空间与成员</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212337;background:#fafbfe;font:14px/1.55 "Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;padding:8px 12px;border-radius:8px;white-space:nowrap}button:hover{background:#eeedfa;color:#5644cd}button:disabled{opacity:.5;cursor:default}svg{width:18px;height:18px;flex:none;vertical-align:middle}.row,header,.between,.brand,.who,.actions{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}.brand{font:bold 22px Arial;letter-spacing:-.7px;padding:6px 10px 30px}.brand svg{width:34px;height:34px}aside{width:240px;position:fixed;inset:0 auto 0 0;background:#fff;border-right:1px solid #e6e7ef;display:flex;flex-direction:column;padding:18px 15px;overflow:auto}main{margin-left:240px}header{height:72px;border-bottom:1px solid #e7e8ef;background:white;padding:0 3.6%}.wrap{max-width:1190px;margin:auto;padding:32px 4%}aside button{width:100%;justify-content:flex-start;gap:11px;color:#555970;margin:2px 0;padding:11px 13px}aside .active,.active{background:#efedff;color:#5e48d9;font-weight:bold}.label,small,.muted{color:#797e94;font-size:13px;font-weight:400}.label{margin:24px 12px 10px;font-weight:600}.foot{margin-top:auto;padding-top:32px}.who{padding:18px 8px 0;border-top:1px solid #eee}.who button{width:auto;margin-left:auto}.avatar,.tile{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:bold;flex:none;background:var(--bg);color:var(--fg)}.tile{width:25px;height:25px;border-radius:7px;font-size:12px}.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hero{position:relative;overflow:hidden;background:linear-gradient(108deg,#eeedff,#e0defe);border-radius:17px;padding:27px 32px;margin-bottom:26px}.hero>svg{position:absolute;right:0;bottom:0;width:55%;height:100%}.hero section{position:relative;width:64%}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.4;overflow-wrap:anywhere}h2{font-size:21px}h3{font-size:16px}p{color:#646981;margin:8px 0 18px;overflow-wrap:anywhere}.hero p{margin:6px 0 18px}.hero .row{color:#555374;font-size:13px;gap:8px}.hero .row svg{width:16px}.card,dialog{background:white;border:1px solid #e4e6f0;border-radius:15px;box-shadow:0 3px 9px #28286704}.card{padding:24px;margin-bottom:18px}.primary{background:#6554e8;color:white;padding:10px 16px;font-weight:600}.primary:hover{color:white;background:#5242d2}.outline,input,select,textarea{border:1px solid #dfe1ea;background:white;border-radius:8px;padding:9px 12px}.danger{color:#c53c51}.danger:hover{background:#fff1f2;color:#b92940}.tabs{display:flex;gap:24px;border-bottom:1px solid #e8e9f1;margin:14px 0 20px;align-items:center}.tabs button{padding:14px 0;color:#656a80;border-radius:0;border-bottom:2px solid transparent}.tabs .chosen{color:#5945d9;border-color:#6554e8;font-weight:bold}.badge,.count{font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;background:#f1f3f8;color:#626881}.purple,.count{background:#eeeaff;color:#614cce}.green{color:#168161;background:#e5f7ef}.orange{background:#fff3db;color:#a46a11}.search{display:flex;align-items:center;gap:5px;margin-left:auto;color:#81869a;border:1px solid #e3e4ee;padding:0 10px;border-radius:8px;margin-bottom:6px}.search input{border:0;padding:7px 3px;width:180px;font-size:13px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:14px 16px;border-bottom:1px solid #eff0f5}th{font-size:13px;background:#f7f8fc;color:#737990;font-weight:500;padding-block:11px}td:last-child,th:last-child{text-align:right}tr:last-child td{border:0}td button{color:#604dd8;padding:6px 9px}.scroll{overflow:auto}.empty{text-align:center;padding:48px 0;color:#85899b}.actions{justify-content:flex-end;margin-top:24px;flex-wrap:wrap}dialog{width:min(440px,94vw);padding:25px;box-shadow:0 24px 90px #24244726;color:inherit}dialog::backdrop{background:#1a1b365e;backdrop-filter:blur(3px)}label{display:block;margin:16px 0 6px}label input,select,textarea{display:block;width:100%;margin-top:6px}textarea{resize:vertical}.choice{width:100%;justify-content:flex-start;text-align:left;margin:4px 0;gap:12px}.choice small{margin-left:auto}.login{max-width:460px;margin:8vh auto;padding:24px}#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:10px;background:#282741;color:#fff;z-index:5}#toast:empty{display:none}.mobile{display:none}.item{padding:18px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}.item:last-child{border:none}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#28b789;margin-right:7px}
+@media(max-width:980px){aside{width:202px;padding:14px 8px}main{margin-left:202px}.card{padding:18px}td,th{padding:12px 7px}.date{display:none}.tabs{gap:15px}}
+@media(max-width:760px){aside{display:none;width:245px;z-index:4;box-shadow:0 0 0 100vw #20203f55}aside.open{display:flex}main{margin:0}.mobile{display:inline-flex}.desktop{display:none}header{height:60px}.wrap{padding:16px 12px}.hero{padding:20px;margin-bottom:15px}.hero section{width:95%}.hero>svg{opacity:.38}.card{padding:14px}.tabs{flex-wrap:wrap;gap:8px 18px;margin-bottom:9px}.search{width:100%}.search input{width:90%}.status{display:none}td,th{padding:12px 3px;font-size:13px}td button{padding:6px}td small{font-size:11px}.avatar{width:31px;height:31px}.row{gap:6px}.between{flex-wrap:wrap}.badge{padding:3px 5px}h1{font-size:23px}h2{font-size:18px}.actions{gap:6px}}
+@media(max-width:760px){.manage{width:100%;justify-content:space-between}.manage button{padding:8px 5px;font-size:13px}.hero>svg{width:106%;right:-30%}}</style>
+<div id="app"></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal')
+const icons={space:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',people:'M15 21v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 4q6 3 0 6 M17 14q5 1 4 7',mail:'M2 5h20v14H2z M2 6l10 7L22 6',plus:'M12 4v16M4 12h16',archive:'M2 4h20v4H2z M4 8v13h16V8 M10 12h4',out:'M10 3H4v18h6 M9 12h13l-5-5 M22 12l-5 5',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6',swap:'M3 7h17l-4-4 M21 17H4l4 4',menu:'M3 6h18M3 12h18M3 18h18',reset:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5',x:'M6 6l12 12M18 6L6 18'}
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`
+const brand=`<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6554e8"/><path d="M6 10h24l-5 6H11z" fill="white"/><path d="M14 18h8l-8 11z" fill="#fff"/><path d="M22 18v7l-8 4z" fill="#b9b1ff"/></svg>TeamFlow</div>`
+const art=`<svg viewBox="0 0 540 170" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fade"><stop stop-color="#e7e5fe"/><stop offset="1" stop-color="#e7e5fe" stop-opacity="0"/></linearGradient><linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#bab4ff"/><stop offset="1" stop-color="#7669e4"/></linearGradient></defs><circle cx="375" cy="68" r="40" fill="#fff9ec"/><path fill="#c8c5ff" d="M0 130Q90 50 185 87T358 93Q444 73 540 29V170H0"/><path fill="url(#hill)" d="M0 146Q140 35 296 108T540 65V170H0"/><path fill="#887bf1" d="M145 170Q233 155 354 113T540 89V170"/><path fill="#685bd8" d="M270 170Q418 96 540 120V170"/><path fill="#5044b7" d="M382 170Q470 128 540 137V170"/><path d="M252 49q7-1 11 5 3-7 11-8m-48 16q5-1 8 3 2-5 8-6m41-25q4 0 7 3 2-5 7-5" fill="none" stroke="#766bbf" stroke-width="2"/><rect width="215" height="170" fill="url(#fade)"/></svg>`
+
+const names=['林夏','陈屿','许知远','苏晴','周宁','顾言','唐可','沈一'],ids=['owner','member','yuan','qing','ning','guest','ke','yi']
+const colors=['#ebe6ff #684fc7','#dcf3ee #137866','#ffe9d9 #b55b23','#ffe2ee #bc487f','#dceaff #3466aa']
+const seed=()=>({spaces:[
+{name:'产品设计组',desc:'协作推进产品设计、需求评审与版本发布。',owner:0,m:[0,1,2,3,4],dates:['2026-12-01','2026-12-02','2026-12-03','2026-12-05','2026-12-09']},
+{name:'研发协作组',desc:'跟进开发进度与联调计划。',owner:1,m:[1,0],dates:['2026-12-07','2026-12-06']},
+{name:'品牌工作室',desc:'品牌视觉与创意策划。',owner:3,m:[3],dates:{3:'2026-12-12'}}],
+inv:[{w:2,from:3,to:0,state:'待处理',date:'2026-12-15'},{w:0,from:0,to:6,state:'待处理',date:'2026-12-16'}]})
+const key='teamflow.workspace.v1',today=()=>new Date().toLocaleDateString('sv-SE')
+// 身份仅属于当前标签页。空间、邀请和各账号的最近访问记录由普通窗口共享。
+const identityKey=key+'.identity'
+let identity=0,db,mem=false
+function setIdentity(id){
+ identity=id
+ try{sessionStorage.setItem(identityKey,JSON.stringify(id))}catch{mem=true}
+}
+try{
+ const raw=sessionStorage.getItem(identityKey)
+ if(raw!==null)identity=JSON.parse(raw)
+}catch{mem=true}
+try{db=JSON.parse(localStorage.getItem(key))||seed()}catch{db=seed();mem=true}
+let w=-1,page='members',tab=0,timer
+delete db.user // 兼容旧版数据，忽略原先全局登录的账号
+const user=()=>identity,space=()=>db.spaces[w],joined=s=>s?.m.includes(user()),owner=s=>joined(s)&&s.owner===user()
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const avatar=(i,t=names[i][0],cls='avatar')=>{let [a,b]=colors[i%5].split(' ');return `<span class="${cls}" style="--bg:${a};--fg:${b}">${esc(t)}</span>`}
+const btn=(a,t,c='',i='')=>`<button type="button" data-a="${a}" class="${c}">${i?icon(i):''}${t}</button>`
+const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
+const empty=t=>`<div class="empty">${t}</div>`
+const count=n=>n?`<span class="count">${n}</span>`:''
+function notify(t){clearTimeout(timer);$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{mem=true}}
+function recent(){
+ return (db.recent?.[user()]||[]).filter(i=>joined(db.spaces[i])&&!db.spaces[i].arch)
+}
+function remember(){
+ if(page!=='members'||!joined(space())||space().arch)return
+ db.recent??={}
+ db.recent[user()]=[w,...recent().filter(i=>i!==w)].slice(0,3)
+}
+function save(t){remember();persist();modal.close();render();notify(t+(mem?' · 本次数据仅在当前页面有效':''))}
+function home(){w=recent()[0]??db.spaces.findIndex(s=>joined(s)&&!s.arch);page=w<0?'inbox':'members';tab=0}
+function choices(){return names.map((n,i)=>btn('login:'+i,avatar(i)+n+' <span class="muted">@'+ids[i]+'</span><small>'+(i===user()?'当前账号':db.inv.some(v=>v.to===i&&v.state==='待处理')?'有待处理邀请':'')+'</small>','choice')).join('')}
+function render(){
+if(user()===null){app.innerHTML=`<div class="login">${brand}<div class="card"><h2>登录 TeamFlow</h2><p>选择演示账号即可登录，无需密码。</p>${choices()}</div></div>`;return}
+if(page==='members'&&!joined(space()))home()
+const last=recent()
+const spaceButton=i=>{const s=db.spaces[i];return btn('space:'+i,avatar(i,Array.from(s.name)[0],'tile')+'<span class="ellipsis">'+esc(s.name)+'</span>',page==='members'&&i===w?'active':'')}
+const rest=db.spaces.map((s,i)=>joined(s)&&!s.arch&&!last.includes(i)?spaceButton(i):'').join('')
+const mine=(last.length?'<div class="label">最近访问</div>'+last.map(spaceButton).join(''):'')+
+ (rest?'<div class="label">'+(last.length?'其他空间':'我的空间')+'</div>'+rest:'')
+const pending=db.inv.filter(v=>v.to===user()&&v.state==='待处理').length
+const title={members:'成员管理',inbox:'我的邀请',arch:'已归档空间',rights:'权限说明'}[page]
+app.innerHTML=`<aside>${brand}${btn('inbox','我的邀请 '+count(pending),page==='inbox'?'active':'','mail')}${btn('arch','已归档空间',page==='arch'?'active':'','archive')}
+${mine}${btn('new','创建空间','','plus')}
+<div class="foot">${btn('rights','权限说明',page==='rights'?'active':'','shield')}${btn('reset','重置演示数据','','reset')}
+<div class="who">${avatar(user())}<div><b>${names[user()]}</b><br><small>@${ids[user()]}</small></div>${btn('logout','退出')}</div></div></aside>
+<main><header><div class="row">${btn('menu','菜单','mobile','menu')}<span class="desktop muted">工作空间　 / </span><b>${title}</b></div><div class="row">${btn('inbox','邀请 '+count(pending),'desktop','mail')}${btn('switch','切换账号','outline','swap')}</div></header><div class="wrap">${page==='members'?members():other(title)}</div></main>`
+}
+function members(){
+let s=space(),admin=owner(s),edit=admin&&!s.arch,inv=db.inv.filter(v=>v.w===w&&v.state==='待处理')
+return `<div class="hero">${art}<section><h1>${esc(s.name)}</h1><p>${esc(s.desc||'暂无空间简介')}</p><div class="row">${icon('people')} ${s.m.length} 位成员　·　${s.arch?'已归档 · 只读':admin?'我是所有者':'我是成员'} ${edit?btn('edit','编辑空间'):!admin&&!s.arch?btn('leave','退出空间'):''}</div></section></div>
+<div class="card"><div class="between"><h2>成员管理</h2>${edit?'<div class="row manage">'+btn('transfer','转让所有权')+btn('archive','归档空间','danger','archive')+btn('invite','邀请成员','primary','plus')+'</div>':badge(s.arch?'只读':'成员视图')}</div>
+<div class="tabs">${btn('tab:0','空间成员 '+s.m.length,!tab?'chosen':'')}${admin?btn('tab:1','邀请记录 '+count(inv.length),tab?'chosen':''):''}
+${!tab?`<div class="search">${icon('search')}<input type="search" id="query" placeholder="搜索姓名或账号" aria-label="搜索成员"></div>`:''}</div>
+<div class="scroll" id="rows">${tab&&admin?invites(false):rows('')}</div></div>
+${edit?`<div class="between muted"><span>${icon('shield')}　只有所有者可以管理空间和成员</span><div>${btn('transfer','转让所有权')}${btn('archive','归档空间','danger','archive')}</div></div>`:''}`
+}
+function rows(q){
+let s=space(),list=s.m.filter(i=>(names[i]+ids[i]).includes(q.trim().toLowerCase())).sort((a,b)=>(b===s.owner)-(a===s.owner))
+return list.length?`<table><thead><tr><th>成员</th><th>空间角色</th><th class="status">状态</th><th class="date">加入时间</th><th>操作</th></tr></thead><tbody>${list.map(i=>`<tr><td><div class="row">${avatar(i)}<div><b>${names[i]}</b> ${i===user()?'<small>（我）</small>':''}<br><small>@${ids[i]}</small></div></div></td><td>${i===s.owner?badge('所有者','purple'):badge('成员')}</td><td class="status"><span class="dot"></span>已加入</td><td class="date muted">${s.dates[i]}</td><td>${!s.arch&&owner(s)&&i!==user()?btn('remove:'+i,'移除','danger'):!s.arch&&i===user()&&!owner(s)?btn('leave','退出'):'—'}</td></tr>`).join('')}</tbody></table>`:empty('没有匹配的成员')
+}
+function invites(received){
+return db.inv.map((v,i)=>{if(received?v.to!==user():v.w!==w)return ''
+return `<div class="between item"><div class="row">${avatar(received?v.from:v.to)}<div><b>${received?esc(db.spaces[v.w].name):names[v.to]+' @'+ids[v.to]}</b><br><small>${names[v.from]} 发出邀请 · ${v.date}</small></div></div><div class="row">${v.state==='待处理'?received?btn('reject:'+i,'拒绝','outline')+btn('accept:'+i,'接受','primary'):btn('share:'+i,'分享链接','outline')+btn('cancel:'+i,'撤回邀请','outline'):badge(v.state,v.state==='已接受'?'green':'')}</div></div>`}).reverse().join('')||empty(received?'暂无收到的邀请':'暂无邀请记录')
+}
+function other(title){
+let content=page==='inbox'?invites(true):page==='arch'?db.spaces.map((s,i)=>s.arch&&joined(s)?`<div class="between item"><b>${esc(s.name)}</b>${btn('space:'+i,'只读查看','outline')}</div>`:'').join('')||empty('暂无已归档空间'):
+`<p>当前为本地演示，选择账号即可模拟登录。每个空间独立判断角色。</p><table><tr><th>操作</th><th>所有者</th><th>成员</th><th>非成员</th></tr>${[['查看空间和成员','✓','✓','—'],['编辑、邀请、移除、转让、归档','✓','—','—'],['退出空间','先转让','✓','—'],['处理本人收到的邀请','—','—','✓']].map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}</table><p>所有登录账号均可创建空间。归档后只读，待处理邀请失效。转让后原所有者成为普通成员。</p>`
+return `<div class="card"><div class="between"><h2>${title}</h2>${page==='inbox'?btn('redeem','使用邀请链接','outline'):''}</div>${content}</div>`}
+
+function dialog(title,body,ok,fn,danger=false){
+modal.innerHTML=`<form><div class="between"><h2>${title}</h2>${btn('close','关闭','','x')}</div>${body}<div id="err" role="alert" class="danger"></div>${ok?`<div class="actions">${btn('close','取消','outline')}<button class="primary" ${danger?'style="background:#c53c51"':''}>${ok}</button></div>`:''}</form>`
+modal.querySelector('form').onsubmit=e=>{e.preventDefault();fn?.(new FormData(e.target))}
+modal.showModal()
+}
+const confirmAct=(title,txt,fn)=>dialog(title,'<p>'+txt+'</p>','确认'+title,fn,true)
+const error=t=>$('#err').textContent=t
+const options=list=>`<label>选择账号<select name="id" required>${list.map(i=>`<option value="${i}">${names[i]}　@${ids[i]}</option>`).join('')}</select></label>`
+
+// 本地文件使用相对链接，避免将本机路径复制给其他人。
+function shareLink(i){
+ const v=db.inv[i]
+ if(v?.w!==w||v.state!=='待处理')return notify('邀请不可用')
+ if(!v.token){v.token=crypto.randomUUID();persist()}
+ const base=location.protocol==='file:'?location.pathname.split('/').pop():location.href.split('#')[0]
+ const link=base+'#invite='+v.token
+ dialog('分享邀请链接','<p>仅限 '+names[v.to]+' 接受。请在同一浏览器的受邀账号窗口进入「我的邀请」粘贴链接。</p>'+
+  '<label>邀请链接<input id="shareLink" readonly value="'+esc(link)+'"></label>'+
+  '<div class="actions">'+btn('copy','复制链接','primary')+'</div>')
+}
+async function copyLink(){
+ const input=$('#shareLink')
+ if(!input)return
+ input.select()
+ try{await navigator.clipboard.writeText(input.value);if(input.isConnected)error('链接已复制')}
+ catch{if(input.isConnected)error('请按 Ctrl+C 复制已选中的链接')}
+}
+function reviewLink(link){
+ const token=link.trim().match(/#invite=([a-f0-9-]{36})$/)?.[1]
+ const i=token?db.inv.findIndex(v=>v.token===token):-1,v=db.inv[i]
+ if(!v||v.state!=='待处理'||db.spaces[v.w]?.arch)return dialog('邀请不可用','<p>请检查链接。邀请可能已处理、已撤回或已失效。</p>')
+ if(v.to!==user())return dialog('请切换到受邀账号','<p>此邀请仅限指定账号处理。切换后请重新打开链接。</p>'+btn('switch','切换账号','outline'))
+ dialog('确认空间邀请','<p>'+names[v.from]+' 邀请你加入「'+esc(db.spaces[v.w].name)+'」。</p>'+
+  '<div class="actions">'+btn('reject:'+i,'拒绝','outline')+btn('accept:'+i,'接受','primary')+'</div>')
+}
+function openLink(){
+ if(!location.hash.startsWith('#invite=')||user()===null)return
+ const link=location.hash
+ history.replaceState(null,'',location.href.split('#')[0])
+ reviewLink(link)
+}
+window.addEventListener('hashchange',openLink)
+function act(action){
+let [a,arg]=action.split(':'),i=Number(arg),s=space(),u=user()
+if(a==='close')return modal.close()
+if(a==='login'&&names[i]){setIdentity(i);home();save('已登录 · '+names[i]);return openLink()}
+if(u===null)return
+if(a==='copy')return copyLink()
+if(a==='redeem')return dialog('使用邀请链接','<label>邀请链接<input name="link" required placeholder="粘贴收到的邀请链接"></label>','查看邀请',f=>reviewLink(f.get('link')))
+if(a==='menu')return $('aside').classList.toggle('open')
+if(a==='switch')return dialog('切换演示账号',choices())
+if(a==='logout'){setIdentity(null);return save('已退出登录')}
+if(a==='reset')return confirmAct('重置','所有窗口的演示数据将恢复为初始示例，本窗口将切回 owner。',()=>{db=seed();setIdentity(0);home();save('演示数据已重置')})
+if(['inbox','arch','rights'].includes(a)){page=a;tab=0;return render()}
+if(a==='space'&&joined(db.spaces[i])){w=i;page='members';tab=0;remember();persist();return render()}
+if(['accept','reject'].includes(a)){
+let v=db.inv[i],target=db.spaces[v?.w]
+if(v?.to!==u||v.state!=='待处理'||!target||target.arch||joined(target))return notify('邀请不可用')
+if(a==='reject')return confirmAct('拒绝','拒绝加入「'+esc(target.name)+'」？',()=>{v.state='已拒绝';save('已拒绝邀请')})
+v.state='已接受';target.m.push(u);target.dates[u]=today();w=v.w;page='members';tab=0;return save('已加入空间')
+}
+if(a!=='new'&&(page!=='members'||!joined(s)))return notify('无权访问此空间')
+if(a==='tab'){tab=owner(s)?i:0;return render()}
+if(a!=='new'&&(s.arch||(!owner(s)&&a!=='leave')))return notify('当前权限不允许此操作')
+if(a==='new'||a==='edit'){
+let create=a==='new'
+return dialog(create?'创建空间':'编辑空间',`<label>空间名称<input required maxlength="24" name="name" value="${create?'':esc(s.name)}" placeholder="输入空间名称"></label><label>空间简介<textarea name="desc" rows="3" maxlength="100" placeholder="简单介绍这个空间">${create?'':esc(s.desc)}</textarea></label>`,create?'创建':'保存',f=>{
+let name=f.get('name').trim(),desc=f.get('desc').trim()
+if(!name)return error('请输入空间名称')
+if(db.spaces.some((x,j)=>joined(x)&&(create||j!==w)&&x.name===name))return error('已有同名空间')
+if(create){w=db.spaces.push({name,desc,m:[u],owner:u,dates:{[u]:today()}})-1;page='members';tab=0}
+else Object.assign(s,{name,desc})
+save(create?'空间已创建':'修改已保存')})
+}
+if(a==='invite'||a==='transfer'){
+let transfer=a==='transfer',list=transfer?s.m.filter(j=>j!==u):names.map((_,j)=>j).filter(j=>!s.m.includes(j)&&!db.inv.some(v=>v.w===w&&v.to===j&&v.state==='待处理'))
+if(!list.length)return notify(transfer?'请先邀请其他成员加入':'所有账号均已加入或已收到邀请')
+return dialog(transfer?'转让所有权':'邀请成员',options(list)+'<p>'+(transfer?'转让后，你将成为普通成员，失去管理权限。':'仅显示尚未加入且没有待处理邀请的账号。发送后可切换到对方账号处理。')+'</p>',transfer?'确认转让':'发送邀请',f=>{
+let j=Number(f.get('id'));if(!list.includes(j))return error('账号不可用')
+if(transfer){s.owner=j;tab=0;return save('所有权已转让给'+names[j])}
+db.inv.push({w,from:u,to:j,date:today(),state:'待处理'});tab=1;save('邀请已发送给'+names[j])},transfer)
+}
+if(a==='share')return shareLink(i)
+if(a==='cancel'&&db.inv[i]?.w===w&&db.inv[i].state==='待处理'){db.inv[i].state='已撤回';return save('邀请已撤回')}
+if(a==='remove'||a==='leave'){
+let j=a==='leave'?u:i
+if(j===s.owner||!s.m.includes(j))return notify('所有者需先转让所有权')
+return confirmAct(a==='leave'?'退出空间':'移除成员',esc(names[j])+' 将失去对「'+esc(s.name)+'」的访问权限，再次加入需要重新邀请。',()=>{s.m=s.m.filter(x=>x!==j);delete s.dates[j];if(j===u)home();save(j===u?'已退出空间':'已移除成员')})
+}
+if(a==='archive')return confirmAct('归档空间','「'+esc(s.name)+'」将变为只读，所有待处理邀请失效。演示中不支持取消归档。',()=>{s.arch=true;db.inv.forEach(v=>{if(v.w===w&&v.state==='待处理')v.state='已失效'});page='arch';tab=0;save('空间已归档')})
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if($('aside.open')&&!e.target.closest('aside')){$('aside').classList.remove('open');return}if(b){if(b.closest('aside'))b.closest('aside').classList.remove('open');act(b.dataset.a)}})
+document.addEventListener('input',e=>{if(e.target.id==='query')$('#rows').innerHTML=rows(e.target.value)})
+function refreshShared(){
+ let raw
+ try{raw=localStorage.getItem(key)}catch{return}
+ if(!raw||raw===JSON.stringify(db))return
+ const next=JSON.parse(raw)
+ const changed=JSON.stringify([db.spaces,db.inv])!==JSON.stringify([next.spaces,next.inv])
+ if(!changed){db.recent=next.recent;return}
+ const before=space(),wasOwner=owner(before),hadDialog=modal.open
+ const pending=data=>data.inv.filter(v=>v.to===user()&&v.state==='待处理').length
+ const invited=pending(next)>pending(db)
+ const query=$('#query')?.value
+ db=next
+ if(hadDialog)modal.close()
+ let message=invited?'收到新的空间邀请，请查看「我的邀请」':''
+ if(page==='members'){
+  if(!joined(space())){home();message='当前空间已不可访问'}
+  else if(space().arch&&!before?.arch){tab=0;message='空间已归档，现为只读'}
+  else if(wasOwner!==owner(space())){tab=0;message=owner(space())?'你已成为空间所有者':'空间权限已更新'}
+ }
+ render()
+ if(query&&$('#query')&&joined(space())){$('#query').value=query;$('#rows').innerHTML=rows(query)}
+ if(message||hadDialog)notify(message||'空间数据已更新，请重新确认操作')
+}
+window.addEventListener('storage',e=>{if(e.key===key)refreshShared()})
+window.addEventListener('focus',refreshShared)
+window.addEventListener('pageshow',refreshShared)
+home();remember();persist();render();openLink()
+</script></html>
