@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.staticfiles",
     "docs",
+    "collaboration",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
